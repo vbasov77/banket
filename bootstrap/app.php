@@ -16,6 +16,7 @@ use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use App\Http\Middleware\ApiTokenMiddleware;
 
 
 /**
@@ -56,6 +57,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => RoleMiddleware::class,
             'author_or_admin' => AuthorOrAdminMiddleware::class,
             'ensureRole' => EnsureRole::class,
+            'api.token' => ApiTokenMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
