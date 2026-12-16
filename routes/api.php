@@ -8,6 +8,7 @@ use App\API\Controllers\ChatController;
 use App\API\Controllers\Auth\AuthTokenController;
 use App\API\Controllers\GeocodeController;
 use App\Http\Controllers\AddressSubjController;
+use App\API\Controllers\ReportApiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -19,6 +20,8 @@ use App\Http\Controllers\AddressSubjController;
 | be assigned to the "api" middleware group. Make something great!
 |
 */
+Route::middleware('api.token')
+    ->get('/report/ips', [ReportApiController::class, 'ips']);
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
@@ -38,11 +41,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/chats/has-new', [ChatController::class, 'hasNewMessages']);
     Route::get('/chats', [ChatController::class, 'index']);
-
     Route::post('/auth/save-fcm-token', [AuthTokenController::class, 'saveFcmToken']);
-
     Route::post('/chat/delete', [\App\Http\Controllers\MessageController::class, 'deleteChat']);
-
-
-
 });

@@ -46,10 +46,8 @@ class ImgSubjService extends Service
             }
 
             try {
-
                 $photoBig = $this->imgBanSubjService->createInImgBan($request, 900);
                 $smallPhoto = $this->imgBanSubjService->createInImgBan($request, 360);
-
             } catch (\Exception $e) {
                 Log::channel('error_file')->error(['Ошибка сохранения фото: ', $e]);
 

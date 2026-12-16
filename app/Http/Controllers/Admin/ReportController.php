@@ -13,14 +13,12 @@ use Illuminate\View\View;
 
 class ReportController extends Controller
 {
-    private ReportService $reportService;
 
     /**
      * ReportController constructor.
      */
-    public function __construct(ReportService $reportService)
+    public function __construct(private ReportService $reportService)
     {
-        $this->reportService = $reportService;
     }
 
 

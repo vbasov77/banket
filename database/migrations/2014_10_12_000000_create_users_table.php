@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('fcm_token', 512)->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->integer('role')->default(0);
             $table->rememberToken();
             $table->timestamps();
         });

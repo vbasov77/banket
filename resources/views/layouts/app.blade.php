@@ -23,7 +23,7 @@
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-{{--    <link href="{{ asset('css/styles.css') }}" rel="stylesheet">--}}
+    {{--    <link href="{{ asset('css/styles.css') }}" rel="stylesheet">--}}
 </head>
 <body class="font-sans antialiased">
 <div class="min-h-screen dark:bg-gray-900">
@@ -45,14 +45,14 @@
                 {!! session('error') !!}
             </div>
         @endif
-            @if (!empty($message))
-                <div class="alert alert-success">
-                    {{$message}}
-                </div>
-            @endif
+        @if (!empty($message))
+            <div class="alert alert-success">
+                {{$message}}
+            </div>
+        @endif
         @yield('content')
     </main>
-    <x-cookie-banner />
+    <x-cookie-banner/>
 </div>
 <section>
     <footer style="padding: 35px; color: white" class="footer bg-black small text-center">

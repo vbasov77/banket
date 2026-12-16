@@ -4,11 +4,9 @@
 namespace App\Services;
 
 
-use App\Exceptions\VkApiException;
 use App\Models\ImgObj;
 use App\Repositories\ImgBanRepository;
 use App\Repositories\ImgObjRepository;
-use App\Repositories\KeyRepository;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
