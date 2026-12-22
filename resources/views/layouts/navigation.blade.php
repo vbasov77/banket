@@ -157,15 +157,47 @@
 
             </div>
 
-            <!-- ПРАВАЯ ЧАСТЬ: Кнопки (все в одном ряду) -->
-            <div class="hidden sm:flex sm:items-center sm:ms-6 gap-6">
-                @if (Auth::check())
-                    <!-- Кнопка «Админ» (только для админов) -->
-                    @if(Auth::user()?->isAdmin())
+            <!-- ПРАВАЯ ЧАСТЬ: Тема + Кнопки (все в одном ряду) -->
+            <div class="flex items-center">
+                <!-- Тема -->
+                <button id="theme-toggle" class="btn btn-outline-secondary btn-sm me-2" aria-label="Переключить тему">
+                    <i class="bi bi-moon-stars"></i>
+                </button>
+
+                <div class="hidden sm:flex sm:items-center sm:ms-4 gap-6">
+                    @if (Auth::check())
+                        <!-- Кнопка «Админ» (только для админов) -->
+                        @if(Auth::user()?->isAdmin())
+                            <x-dropdown align="right" width="48">
+                                <x-slot name="trigger">
+                                    <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-red-600 focus:outline-none transition ease-in-out duration-150">
+                                        <div>Админ</div>
+                                        <div class="ms-1">
+                                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg"
+                                                 viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd"
+                                                      d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                                      clip-rule="evenodd"/>
+                                            </svg>
+                                        </div>
+                                    </button>
+                                </x-slot>
+                                <x-slot name="content">
+                                    <x-dropdown-link :href="route('show.admin_panel')">
+                                        Админ панель
+                                    </x-dropdown-link>
+                                    <x-dropdown-link :href="route('parser.form')">
+                                        Парсер
+                                    </x-dropdown-link>
+                                </x-slot>
+                            </x-dropdown>
+                        @endif
+
+                        <!-- Кнопка профиля (всегда для авторизованных) -->
                         <x-dropdown align="right" width="48">
                             <x-slot name="trigger">
-                                <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-red-600 focus:outline-none transition ease-in-out duration-150">
-                                    <div>Админ</div>
+                                <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
+                                    <div>{{ Auth::user()->name }}</div>
                                     <div class="ms-1">
                                         <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg"
                                              viewBox="0 0 20 20">
@@ -177,57 +209,32 @@
                                 </button>
                             </x-slot>
                             <x-slot name="content">
-                                <x-dropdown-link :href="route('show.admin_panel')">
-                                    Админ панель
+                                <x-dropdown-link :href="route('profile.show')">Профиль</x-dropdown-link>
+                                @if(Auth::user()?->isAdmin() || Auth::user()?->isRestaurateur())
+                                    <x-dropdown-link :href="route('my.obj')">Панель управления</x-dropdown-link>
+                                @endif
+                                <x-dropdown-link :href="route('contacts.index')">Мои контакты</x-dropdown-link>
+                                <x-dropdown-link :href="route('catalog.request.my_category')">Я Исполнитель
                                 </x-dropdown-link>
-                                <x-dropdown-link :href="route('parser.form')">
-                                    Парсер
+                                <x-dropdown-link :href="route('favorites.subjs')">Избранное</x-dropdown-link>
+                                <x-dropdown-link :href="route('show.messages', ['to_user_id' => 1])">Поддержка
                                 </x-dropdown-link>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <x-dropdown-link :href="route('logout')"
+                                                     onclick="event.preventDefault(); this.closest('form').submit();">
+                                        {{ __('Log Out') }}
+                                    </x-dropdown-link>
+                                </form>
                             </x-slot>
                         </x-dropdown>
+                    @else
+                        <!-- Кнопка входа (для гостей) -->
+                        <x-nav-link :href="route('login')" class="text-sm font-medium text-gray-500 hover:text-gray-900">
+                            {{ __('Log In') }}
+                        </x-nav-link>
                     @endif
-
-                    <!-- Кнопка профиля (всегда для авторизованных) -->
-                    <x-dropdown align="right" width="48">
-                        <x-slot name="trigger">
-                            <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
-                                <div>{{ Auth::user()->name }}</div>
-                                <div class="ms-1">
-                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg"
-                                         viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd"
-                                              d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                              clip-rule="evenodd"/>
-                                    </svg>
-                                </div>
-                            </button>
-                        </x-slot>
-                        <x-slot name="content">
-                            <x-dropdown-link :href="route('profile.show')">Профиль</x-dropdown-link>
-                            @if(Auth::user()?->isAdmin() || Auth::user()?->isRestaurateur())
-                                <x-dropdown-link :href="route('my.obj')">Панель управления</x-dropdown-link>
-                            @endif
-                            <x-dropdown-link :href="route('contacts.index')">Мои контакты</x-dropdown-link>
-                            <x-dropdown-link :href="route('catalog.request.my_category')">Я Исполнитель
-                            </x-dropdown-link>
-                            <x-dropdown-link :href="route('favorites.subjs')">Избранное</x-dropdown-link>
-                            <x-dropdown-link :href="route('show.messages', ['to_user_id' => 1])">Поддержка
-                            </x-dropdown-link>
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <x-dropdown-link :href="route('logout')"
-                                                 onclick="event.preventDefault(); this.closest('form').submit();">
-                                    {{ __('Log Out') }}
-                                </x-dropdown-link>
-                            </form>
-                        </x-slot>
-                    </x-dropdown>
-                @else
-                    <!-- Кнопка входа (для гостей) -->
-                    <x-nav-link :href="route('login')" class="text-sm font-medium text-gray-500 hover:text-gray-900">
-                        {{ __('Log In') }}
-                    </x-nav-link>
-                @endif
+                </div>
             </div>
 
             <!-- Гамбургер (мобильное меню) -->
@@ -294,7 +301,7 @@
                     @endif
                     <x-responsive-nav-link :href="route('profile.show')">Профиль
                     </x-responsive-nav-link>
-                        <x-responsive-nav-link :href="route('catalog.request.my_category')">Я Исполнитель
+                    <x-responsive-nav-link :href="route('catalog.request.my_category')">Я Исполнитель
                     </x-responsive-nav-link>
                     <x-responsive-nav-link :href="route('show.messages', ['to_user_id' => 1])">Поддержка
                     </x-responsive-nav-link>
@@ -472,6 +479,30 @@
                 && !openButton.contains(e.target)) {
                 closeCityModal();
             }
+        });
+    });
+</script>
+
+<script>
+    // Переключатель темы
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.getElementById('theme-toggle');
+        if (!toggle) return;
+
+        const icon = toggle.querySelector('i');
+
+        const setIcon = (theme) => {
+            if (icon) icon.className = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
+        };
+
+        setIcon(document.documentElement.getAttribute('data-bs-theme') ?? 'light');
+
+        toggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-bs-theme') ?? 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-bs-theme', next);
+            localStorage.setItem('theme', next);
+            setIcon(next);
         });
     });
 </script>

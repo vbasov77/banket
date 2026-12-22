@@ -247,7 +247,6 @@ class ParserABService
                     ]);
                 }
 
-                usleep(500000);
 
             } catch (\Exception $e) {
                 Log::channel('error_file')->error('Ошибка загрузки фото', [

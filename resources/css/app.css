@@ -1,233 +1,108 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 @import "bootstrap-icons/font/bootstrap-icons.css";
+@import "./styles.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.preloader {
-    height: auto;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    margin-right: -50%;
-    transform: translate(-50%, -50%)
+:root {
+    --rp-accent: #f0a06a;
 }
 
-.preloader-img {
-    display: none;
+[data-bs-theme="dark"] {
+    color-scheme: dark;
 }
 
-.btn-festive-gradient {
-    /* Базовые стили (уменьшены на 10 %) */
-    border: none;
-    border-radius: 45px;          /* Было 50px → -10 % */
-    padding: 12.6px 28.8px;     /* Было 14px/32px → -10 % */
-    font-size: 16.2px;           /* Было 18px → -10 % */
-    font-weight: 600;
-    letter-spacing: 0.9px;        /* Было 1px → -10 % */
-    cursor: pointer;
-    display: inline-block;
-    text-transform: uppercase;
-
-    /* Фиксация цвета текста */
-    color: white !important;
-    text-shadow:
-            0 0 1.8px rgba(0, 0, 0, 0.15),
-            0 0 3.6px rgba(0, 0, 0, 0.1) !important;
-
-    outline: none;
-    text-decoration: none !important;
-
-    /* Анимация */
-    transition:
-            transform 0.4s ease,
-            box-shadow 0.4s ease;
-    transform: scale(1);
-    box-shadow: 0 3.6px 13.5px rgba(0, 0, 0, 0.2); /* -10 % от исходных значений */
+[data-bs-theme="dark"] .bg-white {
+    background-color: #1c1c1e !important;
+}
+[data-bs-theme="dark"] .bg-gray-100 {
+    background-color: #121214 !important;
 }
 
-.btn-festive-gradient:hover,
-.btn-festive-gradient:focus,
-.btn-festive-gradient:active,
-.btn-festive-gradient:visited {
-    transform: scale(1.05) translateY(-1.8px); /* -10 % от translateY(-2px) */
-    box-shadow: 0 5.4px 18px rgba(0, 0, 0, 0.3); /* -10 % от исходных */
-
-    text-decoration: none !important;
-    color: white;
-    text-shadow:
-            0 0 1.8px rgba(0, 0, 0, 0.15),
-            0 0 3.6px rgba(0, 0, 0, 0.1) !important;
+[data-bs-theme="dark"] .text-gray-800,
+[data-bs-theme="dark"] .text-gray-900 {
+    color: #e9ecef !important;
+}
+[data-bs-theme="dark"] .text-gray-700,
+[data-bs-theme="dark"] .text-gray-600,
+[data-bs-theme="dark"] .text-gray-500 {
+    color: #b8bec4 !important;
+}
+[data-bs-theme="dark"] .text-gray-400 {
+    color: #9aa0a6 !important;
 }
 
-/* Модификаторы цветов (уменьшены градиенты пропорционально) */
-.btn-festive-gradient-red {
-    background: linear-gradient(135deg, #e69999, #ffb3b3);
-}
-.btn-festive-gradient-red:hover {
-    background: linear-gradient(135deg, #d68080, #ff9999);
+[data-bs-theme="dark"] .border-gray-100,
+[data-bs-theme="dark"] .border-gray-200 {
+    border-color: #2c2c2e !important;
 }
 
-
-.btn-festive-gradient-green {
-    background: linear-gradient(135deg, #66b266, #99cc99);
+[data-bs-theme="dark"] .hover\:bg-gray-100:hover,
+[data-bs-theme="dark"] .focus\:bg-gray-100:focus,
+[data-bs-theme="dark"] .hover\:bg-gray-50:hover {
+    background-color: #2c2c2e !important;
 }
-.btn-festive-gradient-green:hover {
-    background: linear-gradient(135deg, #559955, #88b388);
-}
-
-.btn-festive-gradient-blue {
-    background: linear-gradient(135deg, #66a3d9, #99c7e6);
-}
-.btn-festive-gradient-blue:hover {
-    background: linear-gradient(135deg, #4d8fb2, #7aaed9);
+[data-bs-theme="dark"] .hover\:text-gray-500:hover,
+[data-bs-theme="dark"] .hover\:text-gray-700:hover,
+[data-bs-theme="dark"] .hover\:text-gray-900:hover {
+    color: #e9ecef !important;
 }
 
-.btn-festive-gradient-white {
-    background: linear-gradient(145deg, #ffffff, #f5f5f5);
-    color: #000000 !important;          /* чёрный текст */
-    text-shadow: none !important;       /* убираем тень, она не нужна для чёрного */
+[data-bs-theme="dark"] .form-control {
+    background-color: #262b36;
+    border-color: #374151;
+    color: #e5e7eb;
 }
 
-.btn-festive-gradient-white:hover,
-.btn-festive-gradient-white:focus,
-.btn-festive-gradient-white:active,
-.btn-festive-gradient-white:visited {
-    background: linear-gradient(145deg, #f8f8f8, #e8e8e8);
-    color: #000000 !important;
-    text-shadow: none !important;
+[data-bs-theme="dark"] .form-control:focus {
+    background-color: #262b36;
+    border-color: var(--rp-accent);
+    box-shadow: none;
+    color: #e5e7eb;
 }
 
-
-/* Адаптация под мобильные устройства */
-@media (max-width: 768px) {
-    .btn-festive-gradient {
-        border-radius: 40px;           /* Скругление для мобилок */
-        padding: 11px 25px;          /* Компактные отступы */
-        font-size: 15px;            /* Чуть меньше шрифт */
-        letter-spacing: 0.8px;
-        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
-    }
-
-    .btn-festive-gradient:hover {
-        transform: scale(1.03) translateY(-1.5px); /* Менее выраженная анимация */
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-    }
+[data-bs-theme="dark"] .btn-outline-success {
+    color: #6ee7a0;
+    border-color: #2f5e41;
 }
 
-.hero-section {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
+[data-bs-theme="dark"] .btn-outline-success:hover {
+    color: #10241a;
+    background-color: #6ee7a0;
 }
 
-.price-tag {
-    background: linear-gradient(45deg, #ff6b6b, #ee5a52);
-    color: white;
-    padding: 8px 20px;
-    border-radius: 50px;
-    font-weight: 600;
-    display: inline-block;
-    width: auto;
+[data-bs-theme="dark"] .btn-outline-danger {
+    color: #fca5a5;
+    border-color: #5f2a2a;
 }
 
-.feature-badge {
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid #e9ecef;
-    backdrop-filter: blur(10px);
-    padding: 6px 16px;
-    border-radius: 50px;
-    margin: 8px 2px;
-    margin-top: 5px;
-    margin-bottom: 5px; /* Больше отступа снизу */
-    transition: all 0.3s ease;
+[data-bs-theme="dark"] .form-select {
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23e5e7eb' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-color: #262b36;
+    border-color: #374151;
+    color: #e5e7eb;
 }
 
-.feature-badge:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+[data-bs-theme="dark"] .form-select:focus {
+    background-color: #262b36;
+    border-color: var(--rp-accent);
+    box-shadow: none;
+    color: #e5e7eb;
 }
 
-.section-title {
-    position: relative;
-    display: inline-block;
-    padding-bottom: 10px;
+[data-bs-theme="dark"] .form-select option {
+    background-color: #262b36;
+    color: #e5e7eb;
 }
 
-.section-title:after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 60px;
-    height: 3px;
-    background: #ff6b6b;
+[data-bs-theme="dark"] .bg-light {
+    background-color: #262b36 !important;
+    color: #e5e7eb;
 }
 
-.d-flex.flex-wrap {
-    line-height: 1.8; /* Увеличьте до комфортного значения */
+[data-bs-theme="dark"] .card {
+    --bs-card-bg: #1f2430;
+    --bs-card-border-color: #374151;
 }
-
-.festival {
-    background: #ffffff; /* Чистый белый фон */
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Лёгкая тень */
-    padding: 25px 35px;
-    margin-bottom: 24px;
-    border: 1px solid #eaeaea; /* Светло-серая граница */
-    /*transition: all 0.3s ease;*/
-}
-
-.festival:hover {
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12); /* Чуть более тёмная тень при наведении */
-    /*transform: translateY(-1px);*/
-    border-color: #dcdcdc; /* Темнее при наведении */
-}
-
-.festival h3 {
-    color: #333333; /* Тёмно-серый текст (вместо кофейного) */
-    font-family: 'Georgia', serif;
-    font-size: 1.3rem;
-    font-weight: 600;
-    letter-spacing: -0.3px;
-    line-height: 1.25;
-}
-
-li.page-item {
-    margin: 3px;
-}
-
-.leaflet-control-attribution {
-    display: none !important;
-}
-
-/* Адаптация для узких экранов */
-@media (max-width: 768px) {
-    .festival {
-        padding: 14px 16px;
-        border-radius: 12px;
-    }
-    .festival h3 {
-        font-size: 1.15rem;
-        margin-bottom: 14px;
-    }
-}
-
-@media (max-width: 480px) {
-    .btn-festive-gradient {
-        border-radius: 35px;           /* Ещё мягче углы */
-        padding: 10px 22px;          /* Минимизация отступов */
-        font-size: 14px;            /* Мелкий шрифт для смартфонов */
-        letter-spacing: 0.7px;
-        box-shadow: 0 2.5px 10px rgba(0, 0, 0, 0.15);
-    }
-
-
-    .btn-festive-gradient:hover {
-        transform: scale(1.02) translateY(-1px); /* Лёгкая анимация */
-        box-shadow: 0 3.5px 12px rgba(0, 0, 0, 0.2);
-    }
-}
-
