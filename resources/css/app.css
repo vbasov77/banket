@@ -202,3 +202,12 @@
 [data-bs-theme="dark"] center {
     color: #9aa0a6;
 }
+
+.logo-svg {
+    color: #222; /* светлая тема — тёмный FEAST */
+}
+
+[data-bs-theme="dark"] .logo-svg {
+    color: #e9ecef; /* тёмная тема — белый FEAST */
+}
+
