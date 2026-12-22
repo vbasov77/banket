@@ -102,9 +102,11 @@
         <div class="flex justify-between h-16">
             <!-- ЛЕВАЯ ЧАСТЬ: Лого + Город -->
             <div class="flex items-center">
-                <a href="{{ route('front') }}" class="shrink-0 flex items-center">
-                    <img src="{{ asset('icons/restaurant.svg') }}" alt="feast boom" class="w-auto">
-                </a>
+                <div class="shrink-0 flex items-center">
+                    <a href="{{ route('front') }}">
+                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800 dark:text-gray-200"/>
+                    </a>
+                </div>
                 <div class="city-selector ml-4">
                     <button type="button" id="openCityModal"
                             class="city-btn text-sm font-medium text-gray-700 hover:text-red-600">
