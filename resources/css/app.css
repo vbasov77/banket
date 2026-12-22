@@ -14,6 +14,11 @@
     color-scheme: dark;
 }
 
+/* =====================================================
+   DARK THEME — общие переопределения проекта
+   ===================================================== */
+
+/* --- Tailwind-утилиты --- */
 [data-bs-theme="dark"] .bg-white {
     background-color: #1c1c1e !important;
 }
@@ -50,6 +55,22 @@
     color: #e9ecef !important;
 }
 
+/* --- Bootstrap-утилиты --- */
+[data-bs-theme="dark"] .text-dark {
+    color: #e9ecef !important;
+}
+
+[data-bs-theme="dark"] .bg-light {
+    background-color: #262b36 !important;
+    color: #e5e7eb;
+}
+
+[data-bs-theme="dark"] .card {
+    --bs-card-bg: #1f2430;
+    --bs-card-border-color: #374151;
+}
+
+/* --- Формы --- */
 [data-bs-theme="dark"] .form-control {
     background-color: #262b36;
     border-color: #374151;
@@ -97,12 +118,87 @@
     color: #e5e7eb;
 }
 
-[data-bs-theme="dark"] .bg-light {
-    background-color: #262b36 !important;
+/* --- Текст деталей карточек (details.css и инлайн-стили) --- */
+[data-bs-theme="dark"] .details,
+[data-bs-theme="dark"] .details-info {
+    color: #e5e7eb;
+}
+[data-bs-theme="dark"] .details-title,
+[data-bs-theme="dark"] .card-title {
+    color: #f3f4f6;
+}
+[data-bs-theme="dark"] .detail-label {
+    color: #9aa0a6;
+}
+[data-bs-theme="dark"] .detail-value {
+    color: #e9ecef;
+}
+[data-bs-theme="dark"] .price {
+    color: #ff8a80;
+}
+[data-bs-theme="dark"] .location-flow {
+    color: #c3c8ce;
+}
+
+/* --- Таблица «Особенности объекта» --- */
+[data-bs-theme="dark"] .obj-features-table th {
+    color: #9aa0a6;
+}
+[data-bs-theme="dark"] .obj-features-table td {
     color: #e5e7eb;
 }
 
-[data-bs-theme="dark"] .card {
-    --bs-card-bg: #1f2430;
-    --bs-card-border-color: #374151;
+/* --- Бейджи характеристик --- */
+[data-bs-theme="dark"] .feature-badge {
+    background-color: #262b36;
+    border-color: #374151;
+    color: #e5e7eb;
+}
+
+/* --- Карточки (список залов и «Ещё залы») --- */
+[data-bs-theme="dark"] .festival,
+[data-bs-theme="dark"] .restaurant-card {
+    background-color: #1c1c1e !important;
+}
+[data-bs-theme="dark"] .restaurant-image {
+    background-color: #262b36;
+}
+
+/* --- Стрелки карусели --- */
+[data-bs-theme="dark"] .carousel-prev,
+[data-bs-theme="dark"] .carousel-next {
+    background: rgba(31, 36, 48, 0.9);
+    color: #e5e7eb;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+[data-bs-theme="dark"] .carousel-prev:hover,
+[data-bs-theme="dark"] .carousel-next:hover {
+    background: rgba(31, 36, 48, 1);
+}
+[data-bs-theme="dark"] .carousel-prev:focus,
+[data-bs-theme="dark"] .carousel-next:focus {
+    outline-color: var(--rp-accent);
+}
+
+/* --- Скроллбар карусели --- */
+[data-bs-theme="dark"] .carousel::-webkit-scrollbar {
+    background: #2c2c2e;
+}
+[data-bs-theme="dark"] .carousel::-webkit-scrollbar-thumb {
+    background: #4b5563;
+}
+
+/* --- Пагинация и пустой результат --- */
+[data-bs-theme="dark"] .pagination a {
+    color: var(--rp-accent);
+    text-decoration: none;
+}
+[data-bs-theme="dark"] .pagination a:hover {
+    text-decoration: underline;
+}
+[data-bs-theme="dark"] .pagination span {
+    color: #9aa0a6;
+}
+[data-bs-theme="dark"] center {
+    color: #9aa0a6;
 }

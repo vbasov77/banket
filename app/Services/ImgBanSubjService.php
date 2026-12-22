@@ -237,69 +237,74 @@ class ImgBanSubjService extends Service
 
     public function getAllImageBanIds()
     {
-        $imagebanConfig = config('services.imageban');
+        $token = config('services.imageban.client_secret');
 
-        if (empty($imagebanConfig['client_secret'])) {
+        if (empty($token)) {
             Log::channel('error_file')->error('CLIENT_ID не найден в конфигурации (services.php)');
-
+            return null;
         }
 
         $allIds = [];
         $page = 1;
-        $limit = 50; // ImageBan отдаёт по 50 записей на страницу
+        $limit = 50;
 
         try {
             do {
                 $response = Http::withHeaders([
-                    'Authorization' => 'TOKEN ' . $imagebanConfig['client_secret'],
-                ])->get("https://api.imageban.ru/v1/account/me/images/ids/{$page}");
+                    'Authorization' => 'TOKEN ' . $token,
+                ])
+                    ->timeout(20)
+                    ->retry(2, 500)
+                    ->get("https://api.imageban.ru/v1/account/me/images/ids/{$page}");
 
                 if (!$response->successful()) {
                     Log::channel('error_file')->error('HTTP ошибка при получении ID', [
+                        'page'   => $page,
                         'status' => $response->status(),
-                        'body' => $response->body()
+                        'body'   => mb_substr($response->body(), 0, 500),
                     ]);
+                    return null;
                 }
 
                 $data = $response->json();
 
-                // Проверка структуры ответа
                 if (!isset($data['success']) || $data['success'] !== true || !isset($data['data'])) {
-                    $msg = $data['error']['message'] ?? 'Неизвестная ошибка ответа API';
-                    Log::channel('error_file')->error('Ошибка логики API при получении ID', ['message' => $msg]);
-
+                    Log::channel('error_file')->error('Ошибка логики API при получении ID', [
+                        'page'    => $page,
+                        'message' => $data['error']['message'] ?? 'Неизвестная ошибка ответа API',
+                    ]);
+                    return null;
                 }
 
                 $idsPage = $data['data'];
 
                 if (empty($idsPage)) {
-                    break; // Больше страниц нет
+                    break;
                 }
+
+                // Нормализация: если API вернул объекты, а не строки — вытаскиваем id
+                $idsPage = array_filter(array_map(function ($item) {
+                    return is_array($item) ? ($item['id'] ?? $item['image'] ?? null) : $item;
+                }, $idsPage));
 
                 $allIds = array_merge($allIds, $idsPage);
 
-                // Если пришло меньше лимита — значит, это последняя страница
                 if (count($idsPage) < $limit) {
                     break;
                 }
 
                 $page++;
-
-                // ВАЖНО: Небольшая пауза, чтобы не упереться в rate limit при большом количестве фото
-                usleep(200000); // 0.2 секунды между запросами
+                usleep(200000);
 
             } while (true);
 
-            // Вывод результата для проверки
-
             return $allIds;
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             Log::channel('error_file')->error('Исключение при сборе ID фото', [
                 'message' => $e->getMessage(),
-
+                'page'    => $page,
             ]);
-
             return null;
         }
     }

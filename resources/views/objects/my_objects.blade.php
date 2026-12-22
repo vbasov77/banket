@@ -43,9 +43,7 @@
                                                 <a title="Открыть {{ $obj->name_obj }}"
                                                    class="text-decoration-none text-muted"
                                                    href="{{ route('obj.view', ['id' => $obj->id]) }}">
-                                                    <img src="{{ asset('icons/eye.svg') }}"
-                                                         style="width: 18px; height: 18px;"
-                                                         alt="Открыть">
+                                                    👁️
                                                 </a>
                                                 <a title="Удалить {{ $obj->name_obj }}"
                                                    class="text-decoration-none text-danger"
