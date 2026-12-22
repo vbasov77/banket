@@ -71,6 +71,9 @@ class ParserABService
      */
     public function storeParsedData(array $data, int $userId): ?int
     {
+        ignore_user_abort(true); // не обрывать скрипт, даже если браузер отвалился
+        set_time_limit(0);       // снять лимит времени выполнения PHP
+
         $objId = null;
 
         DB::transaction(function () use ($data, $userId, &$objId) {
