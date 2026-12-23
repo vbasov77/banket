@@ -56,8 +56,34 @@
         display: block;
     }
 
-</style>
+    .search-suggestions-list {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        max-height: 200px;
+        overflow-y: auto;
+        margin: 0;
+        padding: 0;
+        border: 1px solid #dcdcdc;
+        border-top: none;
+        background: #fff;
+        z-index: 1050;
+        list-style: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, .1);
+    }
 
+    .search-suggestions-list li {
+        padding: 8px 12px;
+        cursor: pointer;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .search-suggestions-list li:hover {
+        background-color: #f5f5f5;
+    }
+</style>
 
 <div class="yandex-search-wrapper p-2">
     <form action="{{ route('search.by_name') }}" method="GET" class="yandex-search-form">
@@ -79,7 +105,7 @@
                 aria-autocomplete="list"
         >
 
-        <ul id="search-suggestions" class="search-suggestions-list" style="display:none; position:absolute; top:100%; left:0; width:100%; max-height:200px; overflow-y:auto; margin:0; padding:0; border:1px solid #dcdcdc; border-top:none; background:#fff; z-index:1050; list-style:none; box-shadow:0 4px 6px rgba(0,0,0,.1);">
+        <ul id="search-suggestions" class="search-suggestions-list">
             <!-- сюда JS будет вставлять li -->
         </ul>
     </form>
@@ -110,7 +136,6 @@
                     method: 'GET',
                     headers: {
                         'Accept': 'application/json',
-                        // Если нужны CSRF-токены для GET — можно добавить, но для GET обычно не требуется
                     },
                 });
 
@@ -131,15 +156,12 @@
 
                 matches.forEach(item => {
                     const li = document.createElement('li');
-                    li.style.padding = '8px 12px';
-                    li.style.cursor = 'pointer';
-                    li.style.borderBottom = '1px solid #f0f0f0';
                     li.textContent = item.name;
 
                     li.addEventListener('click', () => {
                         input.value = item.name;
                         suggestionsList.style.display = 'none';
-                        input.form?.submit?.(); // отправить форму
+                        input.form?.submit?.();
                     });
 
                     suggestionsList.appendChild(li);
