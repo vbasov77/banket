@@ -1,13 +1,31 @@
 const bod1 = document.querySelector('main');
-const markup = `<div class="preloader" >
-            <img src="../../images/loader/preloader.svg" >
-        </div>`;
+const markup = `
+<div class="preloader">
+    <svg width="64" height="64" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+        <g>
+            <path d="M97.63 8.23a7.38 7.38 0 0 1 2.7 10.07L89.2 37.57a7.38 7.38 0 1 1-12.77-7.37l11.12-19.27a7.38 7.38 0 0 1 10.08-2.7z" fill="currentColor" opacity="1"/>
+            <path d="M97.63 8.23a7.38 7.38 0 0 1 2.7 10.07L89.2 37.57a7.38 7.38 0 1 1-12.77-7.37l11.12-19.27a7.38 7.38 0 0 1 10.08-2.7z" fill="currentColor" opacity=".92" transform="rotate(30 64 64)"/>
+            <path d="M97.63 8.23a7.38 7.38 0 0 1 2.7 10.07L89.2 37.57a7.38 7.38 0 1 1-12.77-7.37l11.12-19.27a7.38 7.38 0 0 1 10.08-2.7z" fill="currentColor" opacity=".83" transform="rotate(60 64 64)"/>
+            <path d="M97.63 8.23a7.38 7.38 0 0 1 2.7 10.07L89.2 37.57a7.38 7.38 0 1 1-12.77-7.37l11.12-19.27a7.38 7.38 0 0 1 10.08-2.7z" fill="currentColor" opacity=".75" transform="rotate(90 64 64)"/>
+            <path d="M97.63 8.23a7.38 7.38 0 0 1 2.7 10.07L89.2 37.57a7.38 7.38 0 1 1-12.77-7.37l11.12-19.27a7.38 7.38 0 0 1 10.08-2.7z" fill="currentColor" opacity=".66" transform="rotate(120 64 64)"/>
+            <path d="M97.63 8.23a7.38 7.38 0 0 1 2.7 10.07L89.2 37.57a7.38 7.38 0 1 1-12.77-7.37l11.12-19.27a7.38 7.38 0 0 1 10.08-2.7z" fill="currentColor" opacity=".58" transform="rotate(150 64 64)"/>
+            <path d="M97.63 8.23a7.38 7.38 0 0 1 2.7 10.07L89.2 37.57a7.38 7.38 0 1 1-12.77-7.37l11.12-19.27a7.38 7.38 0 0 1 10.08-2.7z" fill="currentColor" opacity=".5" transform="rotate(180 64 64)"/>
+            <path d="M97.63 8.23a7.38 7.38 0 0 1 2.7 10.07L89.2 37.57a7.38 7.38 0 1 1-12.77-7.37l11.12-19.27a7.38 7.38 0 0 1 10.08-2.7z" fill="currentColor" opacity=".41" transform="rotate(210 64 64)"/>
+            <path d="M97.63 8.23a7.38 7.38 0 0 1 2.7 10.07L89.2 37.57a7.38 7.38 0 1 1-12.77-7.37l11.12-19.27a7.38 7.38 0 0 1 10.08-2.7z" fill="currentColor" opacity=".33" transform="rotate(240 64 64)"/>
+            <path d="M97.63 8.23a7.38 7.38 0 0 1 2.7 10.07L89.2 37.57a7.38 7.38 0 1 1-12.77-7.37l11.12-19.27a7.38 7.38 0 0 1 10.08-2.7z" fill="currentColor" opacity=".25" transform="rotate(270 64 64)"/>
+            <path d="M97.63 8.23a7.38 7.38 0 0 1 2.7 10.07L89.2 37.57a7.38 7.38 0 1 1-12.77-7.37l11.12-19.27a7.38 7.38 0 0 1 10.08-2.7z" fill="currentColor" opacity=".16" transform="rotate(300 64 64)"/>
+            <path d="M97.63 8.23a7.38 7.38 0 0 1 2.7 10.07L89.2 37.57a7.38 7.38 0 1 1-12.77-7.37l11.12-19.27a7.38 7.38 0 0 1 10.08-2.7z" fill="currentColor" opacity=".08" transform="rotate(330 64 64)"/>
+            <animateTransform attributeName="transform" type="rotate" values="0 64 64;30 64 64;60 64 64;90 64 64;120 64 64;150 64 64;180 64 64;210 64 64;240 64 64;270 64 64;300 64 64;330 64 64" calcMode="discrete" dur="1080ms" repeatCount="indefinite"/>
+        </g>
+    </svg>
+</div>`;
+
 bod1.style.display = 'none';
 bod1.insertAdjacentHTML('beforebegin', markup);
-document.addEventListener("DOMContentLoaded", () => {
 
+document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
-        document.querySelector('.preloader').remove();
-        bod1.style.display = 'block'
+        document.querySelector('.preloader')?.remove();
+        bod1.style.display = 'block';
     }, 1000);
 });

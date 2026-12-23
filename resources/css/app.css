@@ -531,4 +531,18 @@
     --bs-alert-border-color: #2f5e41;
 }
 
+/* --- Прелоадер --- */
+.preloader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: #2e2e2e; /* светлый фон — тёмный прелоадер */
+}
+
+[data-bs-theme="dark"] .preloader {
+    color: #e9ecef; /* тёмный фон — белый прелоадер */
+}
+
+
 
