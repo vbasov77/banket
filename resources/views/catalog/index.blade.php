@@ -6,6 +6,7 @@
     <script src="{{asset('js/preloader/preloader.js')}}"></script>
 
 
+
     <section style="padding-bottom: 50px" class="section p-2">
         <div class="container-fluid d-flex justify-content-center">
             <div class="col-lg-11 col-12">
@@ -81,8 +82,18 @@
 
                         @endfor
                     @else
-                        Пока ничего не найдено
+                        <div class="bg-light border border-gray-200 rounded-3 text-center p-5 my-4">
+                            <div class="fs-1">🔍</div>
+                            <h3 class="text-dark mt-3">Пока ничего не найдено</h3>
+                            <p class="text-muted mb-4">В этой категории ещё нет услуг. Будьте первым!</p>
+                            <a href="{{ route('catalog.request.create') }}"
+                               class="btn-festive-gradient btn-festive-gradient-green">
+                                + Добавить услугу
+                            </a>
+                        </div>
                     @endif
+
+
                 </div>
             </div>
         </div>
