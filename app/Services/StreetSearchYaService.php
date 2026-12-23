@@ -41,11 +41,6 @@ class StreetSearchYaService
 
         $result = Cache::remember($cacheKey, 86400, function () use ($city, $query) {
             try {
-                Log::channel('info_file')->info('Starting Yandex street search', [
-                    'city'  => $city,
-                    'query' => $query
-                ]);
-
                 $response = $this->makeApiRequest($city, $query);
                 $data = $response->json();
 
@@ -58,11 +53,6 @@ class StreetSearchYaService
                     ]);
                     return ['error' => true, 'status' => $response->status(), 'message' => 'Ошибка при запросе к Яндекс.Геокодеру.'];
                 }
-
-                Log::channel('info_file')->info('Yandex street search completed successfully', [
-                    'city'  => $city,
-                    'query' => $query
-                ]);
 
                 return ['error' => false, 'data' => $data];
 

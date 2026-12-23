@@ -157,15 +157,6 @@ return Application::configure(basePath: dirname(__DIR__))
                 return response()->view('errors.419', [], 419);
             }
 
-            // Уровень info: история остаётся, мониторинг не тревожим
-            Log::channel('error_file')->info('CSRF rejected', [
-                'url' => $request->fullUrl(),
-                'method' => $request->method(),
-                'user_id' => $request->user()?->id,
-                'ip' => $request->ip(),
-                'timestamp' => now()->toIso8601String(),
-                'correlation_id' => (string) Str::uuid(),
-            ]);
 
             if ($request->expectsJson()) {
                 return response()->json([

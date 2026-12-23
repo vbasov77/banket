@@ -58,11 +58,6 @@ class StreetSearchDaDataService
                     return ['error' => true, 'status' => $response->status(), 'message' => 'Ошибка при запросе к DaData.'];
                 }
 
-                Log::channel('info_file')->info('DaData street search completed successfully', [
-                    'city' => $city,
-                    'query' => $query
-                ]);
-
                 return ['error' => false, 'data' => $data];
 
             } catch (ConnectionException $e) {

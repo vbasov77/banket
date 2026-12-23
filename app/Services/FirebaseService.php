@@ -50,10 +50,6 @@ class FirebaseService
         } catch (NotFound $e) {
             DB::table('device_tokens')->where('token', $token)->delete();
 
-            Log::channel('info_file')->info('Удалён мёртвый FCM токен', [
-                'token_prefix' => substr($token, 0, 10) . '...',
-            ]);
-
             return ['success' => false, 'error_message' => 'Token not registered'];
         } catch (\Exception $e) {
             Log::channel('error_file')->error('FCM push failed файлед', [
@@ -97,10 +93,6 @@ class FirebaseService
                 ->where('token', $token)
                 ->delete();
 
-            Log::channel('error_file')->info('Удалён мёртвый FCM токен', [
-                'token_prefix' => substr($token, 0, 10) . '...',
-            ]);
-
             return [
                 'success' => false,
                 'error_message' => 'Token not registered',
@@ -126,7 +118,6 @@ class FirebaseService
             ->where('is_active', true)
             ->where('type', 'fcm')
             ->pluck('token');
-        Log::channel('info_file')->info([$tokens]);
         foreach ($tokens as $fcmToken) {
             $this->sendPushWithCode($fcmToken, $title, $data);
         }
@@ -157,10 +148,6 @@ class FirebaseService
             return ['success' => true];
         } catch (NotFound $e) {
             DB::table('device_tokens')->where('token', $token)->delete();
-
-            Log::channel('info_file')->info('Удалён мёртвый FCM токен', [
-                'token_prefix' => substr($token, 0, 10) . '...',
-            ]);
 
             return ['success' => false, 'error_message' => 'Token not registered'];
         } catch (\Exception $e) {

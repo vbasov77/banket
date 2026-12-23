@@ -104,9 +104,6 @@ class ObjFeaturesController extends Controller
         try {
             // UX-логика: если особенности уже есть — не создаём, а редиректим на редактирование
             if ($this->featureService->existsForObj($request->obj_id)) {
-                Log::channel('error_file')->info('Попытка создать дубликат особенностей', [
-                    'obj_id' => $request->obj_id,
-                ]);
                 return redirect()
                     ->route('edit.obj_features', ['id' => $request->obj_id])
                     ->with('error', 'Особенности для этого объекта уже существуют. Открываю редактирование.');

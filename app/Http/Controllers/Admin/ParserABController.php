@@ -83,7 +83,6 @@ class ParserABController extends Controller
 
         try {
             $id = $this->parserService->storeParsedData($data, Auth::id());
-            Log::channel('info_file')->info([$id]);
 
             return redirect()->route('admin.show_obj', ['id' => $id]);
 
