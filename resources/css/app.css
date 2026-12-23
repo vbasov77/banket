@@ -471,3 +471,15 @@
     --bs-alert-border-color: #5f2a2a;
 }
 
+/* =====================================================
+   СТРАНИЦА ОБЪЕКТА: блок «Адрес, Контакты»
+   ===================================================== */
+[data-bs-theme="dark"] .hero-section {
+    background: #2b2b2e !important;
+    border-radius: 8px;
+}
+
+[data-bs-theme="dark"] .hero-section .section-title {
+    color: #f3f4f6;
+}
+
