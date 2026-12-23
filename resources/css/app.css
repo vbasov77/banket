@@ -483,3 +483,52 @@
     color: #f3f4f6;
 }
 
+/* =====================================================
+   АДМИН-ПАНЕЛЬ: тёмная тема
+   ===================================================== */
+
+/* --- Кнопки-ссылки в карточках: единый графит --- */
+[data-bs-theme="dark"] .bg-indigo-50,
+[data-bs-theme="dark"] .bg-green-50,
+[data-bs-theme="dark"] .bg-orange-50 {
+    background-color: #3a3c41 !important;
+    border-color: #45484f !important;
+    color: #e5e7eb !important;
+}
+
+[data-bs-theme="dark"] .hover\:bg-indigo-100:hover,
+[data-bs-theme="dark"] .hover\:bg-green-100:hover,
+[data-bs-theme="dark"] .hover\:bg-orange-100:hover {
+    background-color: #43464d !important;
+    color: #ffffff !important;
+}
+
+/* Обводки карточек при наведении — нейтральные вместо цветных */
+[data-bs-theme="dark"] .hover\:border-indigo-200:hover,
+[data-bs-theme="dark"] .hover\:border-green-200:hover,
+[data-bs-theme="dark"] .hover\:border-orange-200:hover {
+    border-color: #565a62 !important;
+}
+
+/* --- Карточки панели (на случай, если dark: Tailwind вдруг сработает) --- */
+[data-bs-theme="dark"] .dark\:bg-gray-800 {
+    background-color: #2b2b2e !important;
+}
+
+/* --- Заголовок и подпись --- */
+[data-bs-theme="dark"] .text-3xl {
+    color: #f3f4f6;
+}
+
+[data-bs-theme="dark"] .text-gray-500 {
+    color: #9aa0a6 !important;
+}
+
+/* --- Уведомление об успехе --- */
+[data-bs-theme="dark"] .alert-success {
+    --bs-alert-color: #6ee7a0;
+    --bs-alert-bg: #1e2b23;
+    --bs-alert-border-color: #2f5e41;
+}
+
+
