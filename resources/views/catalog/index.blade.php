@@ -5,8 +5,6 @@
     <link href="{{ asset('css/details/details.css') }}" rel="stylesheet">
     <script src="{{asset('js/preloader/preloader.js')}}"></script>
 
-
-
     <section style="padding-bottom: 50px" class="section p-2">
         <div class="container-fluid d-flex justify-content-center">
             <div class="col-lg-11 col-12">
