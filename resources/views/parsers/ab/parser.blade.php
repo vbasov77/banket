@@ -40,7 +40,7 @@
                         @enderror
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary mt-2">Спарсить</button>
+                <button type="submit" class="btn-festive-gradient btn-festive-gradient-blue">Спарсить</button>
             </form>
         </div>
 
@@ -393,7 +393,7 @@
                 @endif
 
                 <div class="text-end mt-3">
-                    <button type="submit" class="btn btn-success btn-lg">💾 Сохранить в БД</button>
+                    <button type="submit" class="btn-festive-gradient btn-festive-gradient-green mb-5">💾 Сохранить в БД</button>
                 </div>
             </form>
         @endisset
