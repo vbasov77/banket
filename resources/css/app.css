@@ -544,5 +544,83 @@
     color: #e9ecef; /* тёмный фон — белый прелоадер */
 }
 
+[data-bs-theme="dark"] .festival h3,
+[data-bs-theme="dark"] .festival.one h3 {
+    color: #f3f4f6;
+}
 
+[data-bs-theme="dark"] section h5,
+[data-bs-theme="dark"] section h6 {
+    color: #f3f4f6;
+}
+
+/* =====================================================
+   ФОРМА «НОВЫЙ СУБЪЕКТ»: тёмная тема
+   ===================================================== */
+
+/* --- Заголовок и подпись страницы --- */
+[data-bs-theme="dark"] section h3 {
+    color: #f3f4f6;
+}
+
+[data-bs-theme="dark"] section > span {
+    color: #c3c8ce;
+}
+
+/* --- Подписи полей --- */
+[data-bs-theme="dark"] label,
+[data-bs-theme="dark"] label b {
+    color: #e9ecef;
+}
+
+/* --- Таблицы-обёртки полей --- */
+[data-bs-theme="dark"] .styled-table,
+[data-bs-theme="dark"] .styled-table td,
+[data-bs-theme="dark"] .styled-table tr {
+    background-color: transparent;
+    color: #e9ecef;
+}
+
+/* --- Кастомные чекбоксы (checkbox.css) --- */
+[data-bs-theme="dark"] .checkbox-container {
+    color: #e5e7eb;
+}
+
+[data-bs-theme="dark"] .checkbox-container .checkmark {
+    background-color: #33353a;
+    border: 1px solid #565a62;
+}
+
+[data-bs-theme="dark"] .checkbox-container input:checked ~ .checkmark {
+    background-color: var(--rp-accent);
+    border-color: var(--rp-accent);
+}
+
+/* Галочка внутри чекмарка (если рисуется цветом) */
+[data-bs-theme="dark"] .checkbox-container .checkmark::after {
+    border-color: #1d1f23; /* тёмная галочка на мятном фоне */
+}
+
+/* --- Селект «Громкая музыка до» (форма использует .form-control) --- */
+[data-bs-theme="dark"] select.form-control {
+    background-color: #33353a;
+    border-color: #45484f;
+    color: #e5e7eb;
+}
+
+[data-bs-theme="dark"] select.form-control option {
+    background-color: #33353a;
+    color: #e5e7eb;
+}
+
+/* --- Textarea «Особенности» --- */
+[data-bs-theme="dark"] textarea.form-control {
+    background-color: #33353a;
+    border-color: #45484f;
+    color: #e5e7eb;
+}
+
+[data-bs-theme="dark"] textarea.form-control::placeholder {
+    color: #9aa0a6;
+}
 

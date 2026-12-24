@@ -77,40 +77,37 @@
                                                 <div class="mt-auto">
                                                     <div class="d-flex justify-content-between align-items-center pt-3 border-top">
                                                         <!-- Контейнер для иконок -->
+                                                        <!-- Контейнер для иконок -->
                                                         <div class="actions d-flex align-items-center gap-3">
-                                                            <a title="Редактировать {{$value['name_subj']}}"
-                                                               class="text-decoration-none text-muted"
-                                                               href="{{ route('edit.subj', ['id' => $value['id']]) }}">
-                                                                <img src="{{ asset('icons/edit.svg') }}"
-                                                                     style="width: 18px; height: 18px;"
-                                                                     alt="Редактировать">
-                                                            </a>
-                                                            <a title="Смотреть субъект {{$value['name_subj']}}"
-                                                               class="text-decoration-none text-muted"
-                                                               href="{{ route('show.subj', ['id' => $value['id']]) }}">
-                                                                <img src="{{ asset('icons/eye.svg') }}"
-                                                                     style="width: 18px; height: 18px;"
-                                                                     alt="Посмотреть">
-                                                            </a>
-                                                            <img class="{{ $value['published'] ? 'takeOff' : 'publish' }}"
-                                                                 data-id="{{ $value['id'] }}"
-                                                                 data-url="{{ $value['published'] ? route('subj.take_off', ['id' => $value['id']]) : route('subj.publish', ['id' => $value['id']]) }}"
-                                                                 data-route-publish="{{ route('subj.publish', ['id' => '__id__']) }}"
-                                                                 data-route-takeoff="{{ route('subj.take_off', ['id' => '__id__']) }}"
-                                                                 src="{{ asset('icons/' . ($value['published'] ? 'take_off.svg' : 'publish.svg')) }}"
-                                                                 style="width: {{ $value['published'] ? '18' : '15' }}px; cursor: pointer;"
-                                                                 title="{{ $value['published'] ? 'Снять с публикации' : 'Опубликовать' }}"
-                                                                 alt="{{ $value['published'] ? 'Снять с публикации' : 'Опубликовать' }}">
-                                                            <a title="Карта {{$value['name_subj']}}"
-                                                               href="{{route('map.edit', ['id' => $value['id']])}}">
-                                                                <img src="{{ asset('icons/map.svg') }}"
-                                                                     style="width: 18px; height: 18px;"
-                                                                     alt="Карта {{$value['name_subj']}}"></a>
-                                                            <a title="Фотоальбом {{$value['name_subj']}}"
-                                                               href="{{route('edit.img_subj', ['id' => $value['id']])}}">
-                                                                <img src="{{ asset('icons/photo_st.svg') }}"
-                                                                     style="width: 18px; height: 18px;"
-                                                                     alt="Фотоальбом {{$value['name_subj']}}"></a>
+                                                            <a title="Редактировать {{ $value['name_subj'] }}"
+                                                               class="text-decoration-none"
+                                                               style="font-size: 18px; text-decoration: none;"
+                                                               href="{{ route('edit.subj', ['id' => $value['id']]) }}">✏️</a>
+
+                                                            <a title="Смотреть субъект {{ $value['name_subj'] }}"
+                                                               class="text-decoration-none"
+                                                               style="font-size: 18px; text-decoration: none;"
+                                                               href="{{ route('show.subj', ['id' => $value['id']]) }}">👁️</a>
+
+                                                            <span class="{{ $value['published'] ? 'takeOff' : 'publish' }}"
+                                                                  data-id="{{ $value['id'] }}"
+                                                                  data-url="{{ $value['published'] ? route('subj.take_off', ['id' => $value['id']]) : route('subj.publish', ['id' => $value['id']]) }}"
+                                                                  data-route-publish="{{ route('subj.publish', ['id' => '__id__']) }}"
+                                                                  data-route-takeoff="{{ route('subj.take_off', ['id' => '__id__']) }}"
+                                                                  style="font-size: 18px; cursor: pointer;"
+                                                                  title="{{ $value['published'] ? 'Снять с публикации' : 'Опубликовать' }}">
+        {{ $value['published'] ? '📥' : '📤' }}
+    </span>
+
+                                                            <a title="Карта {{ $value['name_subj'] }}"
+                                                               class="text-decoration-none"
+                                                               style="font-size: 18px; text-decoration: none;"
+                                                               href="{{ route('map.edit', ['id' => $value['id']]) }}">🗺️</a>
+
+                                                            <a title="Фотоальбом {{ $value['name_subj'] }}"
+                                                               class="text-decoration-none"
+                                                               style="font-size: 18px; text-decoration: none;"
+                                                               href="{{ route('edit.img_subj', ['id' => $value['id']]) }}">📷</a>
                                                         </div>
 
                                                         <!-- Статус публикации -->
