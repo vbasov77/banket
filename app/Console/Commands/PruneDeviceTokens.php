@@ -27,7 +27,6 @@ class PruneDeviceTokens extends Command
             ->delete();
 
         if ($count > 0) {
-            Log::channel('info_file')->info(["device-tokens:prune: удалено {$count} мертвых токенов"]);
             $this->info("Удалено токенов: {$count}");
         } else {
             $this->info('Мертвых токенов нет — чистить нечего');

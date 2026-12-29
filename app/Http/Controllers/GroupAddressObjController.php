@@ -34,7 +34,6 @@ class GroupAddressObjController extends Controller
 
         try {
             $result = $this->groupAddressObjService->findSubjectsByGroupId($id);
-            Log::channel('info_file')->info([$result]);
             // 2. Группа не найдена — честный 404, а не шаблон с group => null
             if (empty($result['group_details'])) {
                 abort(404, 'Группа не найдена');

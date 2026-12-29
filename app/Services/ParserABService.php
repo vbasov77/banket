@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Jobs\DownloadHallPhotos;
 use App\Models\Action;
 use App\Repositories\ParserABRepository;
 use Illuminate\Http\Request;
@@ -71,12 +72,10 @@ class ParserABService
      */
     public function storeParsedData(array $data, int $userId): ?int
     {
-        ignore_user_abort(true); // не обрывать скрипт, даже если браузер отвалился
-        set_time_limit(0);       // снять лимит времени выполнения PHP
-
         $objId = null;
+        $photoJobs = []; // [subjId => [urls]] — накапливаем до конца транзакции
 
-        DB::transaction(function () use ($data, $userId, &$objId) {
+        DB::transaction(function () use ($data, $userId, &$objId, &$photoJobs) {
             // === objs ===
             $objId = $this->repository->createObj([
                 'user_id' => $userId,
@@ -89,8 +88,7 @@ class ParserABService
                 throw new \RuntimeException('Не удалось создать объект (objs)');
             }
 
-
-            // === details_obj ===
+            // === details_obj === (без изменений)
             $this->repository->createDetailsObj([
                 'obj_id' => $objId,
                 'for_events' => $this->explodeToJson($data['for_events'] ?? null),
@@ -105,7 +103,7 @@ class ParserABService
                 'created_at' => now(),
             ]);
 
-            // === obj_features ===
+            // === obj_features === (без изменений)
             $this->repository->createObjFeatures([
                 'obj_id'         => $objId,
                 'banquet_note'   => $data['banquet_note'] ?? null,
@@ -148,12 +146,17 @@ class ParserABService
                     'created_at' => now(),
                 ]);
 
-                // === Загрузка фото ===
+                // Фото не качаем здесь — запоминаем для фоновой загрузки
                 if (!empty($hall['photos'])) {
-                    $this->uploadHallPhotos($subjId, $hall['photos']);
+                    $photoJobs[$subjId] = $hall['photos'];
                 }
             }
         });
+
+        // Транзакция закрыта: данные в БД, объект существует — можно ставить фото в очередь
+        foreach ($photoJobs as $subjId => $photoUrls) {
+            DownloadHallPhotos::dispatch($subjId, $photoUrls);
+        }
 
         if (!empty($data['actions'])) {
             $this->saveActions($objId, $data['actions']);

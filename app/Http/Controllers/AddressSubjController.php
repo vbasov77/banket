@@ -136,10 +136,8 @@ class AddressSubjController extends Controller
      */
     public function searchDistricts(Request $request): JsonResponse
     {
-        Log::channel('info_file')->info([$request->all()]);
         $service = new \App\Services\DistrictSearchService();
         $result = $service->search($request->all());
-        Log::channel('info_file')->info([$result]);
         if (!$result['success']) {
             return response()->json(['error' => $result['error']], $result['code']);
         }

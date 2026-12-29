@@ -21,13 +21,6 @@ class PruneOldClickPhone extends Command
             ->where('created_at', '<', $cutoff)
             ->delete();
 
-        if ($deleted > 0) {
-            Log::channel('info_file')->info('ClickPhone: очистка статистики', [
-                'deleted' => $deleted,
-                'older_than' => $cutoff->toDateTimeString(),
-            ]);
-        }
-
         $this->info("Deleted: {$deleted} (older than {$cutoff->toDateTimeString()})");
 
         return self::SUCCESS;

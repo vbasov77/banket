@@ -87,6 +87,12 @@ Route::get('/dashboard', function () {
 
 Route::middleware('admin')->group(function () {
 
+    Route::get('/queue-run', function () {
+        Artisan::call('queue:work', ['--stop-when-empty' => true, '--max-time' => 50]);
+        return redirect()->back()->with(['message' => 'Очереди запущены']);
+    })->name('queue.run');
+
+
     Route::post('/{performer}/approve', [PerformerAdminController::class, 'approve'])->name('approve');
     Route::post('/{performer}/reject', [PerformerAdminController::class, 'reject'])->name('reject');
 

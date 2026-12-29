@@ -52,11 +52,6 @@ class ObjController extends Controller
             $currentCount = Obj::where('user_id', $userId)->count();
 
             if ($currentCount >= $user->getMaxObjects()) {
-                Log::channel('info_file')->info('Попытка открыть форму создания при достигнутом лимите', [
-                    'user_id' => $userId,
-                    'current_count' => $currentCount,
-                ]);
-
                 return redirect()
                     ->route('my.obj')
                     ->withErrors(['error' => 'Превышен лимит объектов']);
@@ -102,12 +97,6 @@ class ObjController extends Controller
         $currentCount = Obj::where('user_id', $user->id)->count();
 
         if ($currentCount >= $maxObjects) {
-            Log::channel('info_file')->info('Лимит объектов превышен', [
-                'user_id' => $user->id,
-                'current_count' => $currentCount,
-                'limit' => $maxObjects,
-            ]);
-
             return redirect()
                 ->back()
                 ->withErrors(['error' => 'Превышен лимит объектов'])

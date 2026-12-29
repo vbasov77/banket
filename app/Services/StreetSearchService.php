@@ -54,11 +54,6 @@ class StreetSearchService
                     return ['error' => true, 'status' => $response->status(), 'message' => 'Ошибка при запросе к сервису геоданных.'];
                 }
 
-                Log::channel('info_file')->info('Street search completed successfully', [
-                    'city'  => $city,
-                    'query' => $query
-                ]);
-
                 return ['error' => false, 'data' => $data];
 
             } catch (ConnectionException $e) {
