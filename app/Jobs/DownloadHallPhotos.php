@@ -30,13 +30,19 @@ class DownloadHallPhotos implements ShouldQueue
         }
 
         foreach ($this->photoUrls as $photoUrl) {
+            // пауза между скачиваниями: профиль запросов ближе к человеку,
+            // меньше риска словить ограничение на стороне источника
+            usleep(random_int(1_500_000, 3_000_000));
+
             $tempPath = $tempDir . '/' . uniqid('parser_') . '.jpg';
 
             try {
                 $response = Http::timeout(30)
                     ->withOptions([
-                        // наружу с сервера ходим только через прокси хостинга
-                        'proxy' => config('services.http_proxy'),
+                        // картинки качаем напрямую с сервера: пустая строка
+                        // запрещает Guzzle использовать прокси (в т.ч. из окружения).
+                        // Если когда-нибудь понадобится прокси — вписать адрес в PARSER_PROXY
+                        'proxy' => config('services.parser_proxy', ''),
                         // страховка от IPv6-таймаутов на сервере
                         'curl' => [CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4],
                         'connect_timeout' => 10,

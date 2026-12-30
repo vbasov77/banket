@@ -60,4 +60,7 @@ return [
 
     'http_proxy' => env('HTTP_PROXY'),
 
+    'parser_proxy' => env('PARSER_PROXY', ''),
+
+
 ];
