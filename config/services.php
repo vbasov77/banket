@@ -58,4 +58,6 @@ return [
         'secret_key' => env('DADATA_SECRET_KEY'),
     ],
 
+    'http_proxy' => env('HTTP_PROXY'),
+
 ];

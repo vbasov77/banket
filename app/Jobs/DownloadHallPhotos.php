@@ -17,11 +17,6 @@ class DownloadHallPhotos implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public int $tries = 2;
-
-    // Больше таймаута Guzzle, чтобы джоба не убивалась раньше
-    public int $timeout = 300;
-
     public function __construct(
         public int $subjId,
         public array $photoUrls,
@@ -40,8 +35,11 @@ class DownloadHallPhotos implements ShouldQueue
             try {
                 $response = Http::timeout(30)
                     ->withOptions([
+                        // наружу с сервера ходим только через прокси хостинга
+                        'proxy' => config('services.http_proxy'),
                         // страховка от IPv6-таймаутов на сервере
                         'curl' => [CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4],
+                        'connect_timeout' => 10,
                     ])
                     ->withHeaders([
                         'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
